@@ -1,0 +1,50 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+:root { --background:#FAFAF8; --text:#1C1C1A; --secondary:#6B6A66; --border:#E6E4DF; --accent:#1F5F5B; --amber:#B7791F; font-family:"Inter",sans-serif; color:var(--text); background:var(--background); }
+* { box-sizing:border-box; }
+body { margin:0; min-width:320px; background:var(--background); font-size:15px; }
+button,input { font:inherit; }
+.app-shell { max-width:1100px; margin:0 auto; padding:24px 22px 32px; }
+.site-header { border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:28px; }
+.site-header h1 { font-size:28px; line-height:1.2; font-weight:600; margin:0; }
+.site-header p { color:var(--secondary); margin:6px 0 0; }
+.main-grid { display:grid; grid-template-columns:5fr 6fr; gap:32px; align-items:start; }
+.section-label { color:var(--secondary); font-size:12px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; margin:0 0 12px; }
+.card,.image-card,.about-panel { background:white; border:1px solid var(--border); border-radius:6px; box-shadow:none; margin-bottom:16px; }
+.card { padding:16px; }
+.uploader { min-height:150px; background:white; border:1px dashed #CFCDC6; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; gap:5px; }
+.uploader span,.uploader small,.caption,.tip { color:var(--secondary); }
+.uploader small { margin-top:5px; }
+.invert-label { margin:14px 0 7px; font-weight:500; }
+.segmented-control { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--border); border-radius:6px; overflow:hidden; background:white; }
+.segment { min-height:38px; border:0; border-right:1px solid var(--border); background:white; color:var(--secondary); cursor:pointer; }
+.segment:last-child { border-right:0; }
+.segment.active { background:var(--accent); color:white; }
+.caption { font-size:13px; margin:7px 0 0; }
+.tip { font-size:13px; margin:10px 0 0; }
+.image-card { margin-top:16px; padding:12px; text-align:center; }
+.image-card img { width:100%; max-height:270px; object-fit:contain; display:block; }
+.image-caption { color:var(--secondary); font-size:13px; text-align:center; margin-top:8px; }
+.classify-button { width:100%; margin-top:12px; background:var(--accent); color:white; border:1px solid var(--accent); border-radius:6px; padding:10px 14px; cursor:pointer; }
+.classify-button:disabled { background:#C9CDCA; border-color:#C9CDCA; cursor:not-allowed; }
+.empty-card { color:var(--secondary); }
+.predicted-name { font-size:32px; line-height:1.2; font-weight:600; margin:0 0 6px; }
+.confidence-text { color:var(--secondary); margin:0 0 10px; }
+.progress-track { height:6px; background:#ECEAE5; width:100%; overflow:hidden; }
+.progress-fill { height:100%; background:var(--accent); }
+.prediction-bars { display:flex; flex-direction:column; gap:11px; }
+.prediction-row { display:grid; grid-template-columns:92px 1fr 48px; align-items:center; gap:8px; font-size:13px; }
+.bar-track { height:13px; background:#ECEAE5; }
+.bar-fill { height:100%; background:var(--accent); }
+.bar-value { color:var(--secondary); text-align:right; }
+.processed-card { text-align:center; }
+.processed-card .section-label { text-align:left; }
+.processed-image { width:200px; height:200px; image-rendering:pixelated; border:1px solid var(--border); }
+.low-confidence { border:1px solid var(--border); border-left:3px solid var(--amber); border-radius:6px; background:white; padding:12px 14px; margin-top:16px; }
+.error-card { border:1px solid #D8C8B8; border-left:3px solid var(--amber); border-radius:6px; background:white; padding:12px 14px; margin-bottom:16px; }
+.about-panel { margin-top:24px; padding:16px; }
+.about-row { color:var(--text); line-height:1.55; margin:0 0 10px; }
+.muted { color:var(--secondary); }
+.class-list { color:var(--text); line-height:1.7; margin:4px 0 12px; padding-left:18px; }
+.footer-note { color:var(--secondary); border-top:1px solid var(--border); font-size:12px; margin-top:28px; padding-top:14px; }
+.inversion-status { color:var(--secondary); font-size:12px; margin:-8px 0 16px; }
+@media(max-width:800px){ .main-grid{grid-template-columns:1fr;gap:20px}.app-shell{padding-inline:16px}.prediction-row{grid-template-columns:88px 1fr 48px}}
