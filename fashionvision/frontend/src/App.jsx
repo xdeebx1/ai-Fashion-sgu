@@ -16,10 +16,9 @@ export default function App() {
   const [modelInfo, setModelInfo] = useState(null);
 
   useEffect(() => {
-    // Fetch model metadata once for the About panel.
     fetchModelInfo()
       .then(setModelInfo)
-      .catch(() => setError("Cannot reach the server. Is the backend running on port 8000?"));
+      .catch(() => setError("Cannot load the local model information."));
   }, []);
 
   function handleFile(nextFile) {
@@ -38,9 +37,7 @@ export default function App() {
       setResult(await classifyImage(forceFile, forceInvert));
     } catch (requestError) {
       setError(
-        requestError.message === "Failed to fetch"
-          ? "Cannot reach the server. Is the backend running on port 8000?"
-          : requestError.message,
+        requestError.message || "The browser model could not process this image.",
       );
     } finally {
       setLoading(false);

@@ -55,35 +55,12 @@ Run the local classification interface from the project directory:
 The interface loads `outputs/best_model.keras`, accepts PNG/JPG/JPEG uploads,
 and preprocesses each image for 28-by-28 grayscale Fashion-MNIST prediction.
 
-## Decoupled FastAPI and React app
+## Browser-only React app
 
-The project includes a FastAPI backend and a React/Vite frontend:
-
-```text
-fashionvision/
-├── backend/       FastAPI API and TensorFlow inference
-├── frontend/      React + Vite JavaScript interface
-└── outputs/       Saved model and evaluation artifacts
-```
-
-### Run the backend
+The React/Vite frontend runs the TensorFlow.js model entirely in the browser.
+No FastAPI backend or Python server is required for classification.
 
 From the project directory:
-
-```powershell
-cd backend
-..\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
-```
-
-Backend endpoints:
-
-- `GET /health` - service and model status
-- `GET /model-info` - dataset, model, parameter and class information
-- `POST /predict` - multipart upload containing `file` and optional `invert`
-
-### Run the frontend
-
-In a second terminal:
 
 ```powershell
 cd frontend
@@ -91,5 +68,5 @@ npm install
 npm run dev -- --port 5173
 ```
 
-Open `http://localhost:5173`. Copy `.env.example` to `.env` if a different API
-base URL is required.
+Open `http://localhost:5173`. The browser loads
+`frontend/public/model/model.json` and its weight shard locally.
